@@ -1,0 +1,35 @@
+/* Shared mechanics for the design mockups. Each direction styles these hooks. */
+#dz-back,#dz-front{position:absolute;pointer-events:none;overflow:visible}
+#dz-back{z-index:0}
+#dz-front{z-index:5}
+.primary > .stage, .primary > .flat{position:relative;z-index:2}
+.primary > .alg-main, .primary > .stage-tools, .primary > .meta-row, .primary > .case-rail, .primary > .alg-band{position:relative;z-index:3}
+body.stage-sheet #dz-back, body.stage-sheet #dz-front{display:none}
+#dz-back > *, #dz-front > *{display:none}
+.dz-dial{position:absolute;left:50%;top:50%;width:calc(var(--m) * .94);height:calc(var(--m) * .94);transform:translate(-50%,-50%)}
+.dz-dial i{position:absolute;inset:0;border-radius:50%;display:block}
+.dz-num{position:absolute;left:50%;top:50%;width:calc(var(--m) * .94);height:calc(var(--m) * .94);transform:translate(-50%,-50%)}
+.dz-num span{position:absolute;left:50%;top:50%;transform:rotate(var(--a)) translateY(calc(var(--m) * -.395)) rotate(calc(-1 * var(--a)));translate:-50% -50%}
+.dz-hud{position:absolute;display:flex;flex-direction:column;gap:1px}
+.dz-hud.tl{left:12px;top:10px}#dz-front .dz-hud.tr{display:none!important}
+.dz-hud.bl{left:12px;bottom:8px}.dz-hud.br{right:12px;bottom:8px;align-items:flex-end}
+.dz-c{position:absolute;width:16px;height:16px}
+.dz-c.tl{left:6px;top:6px}.dz-c.tr{right:6px;top:6px}.dz-c.bl{left:6px;bottom:6px}.dz-c.br{right:6px;bottom:6px}
+
+.dz-switch{position:fixed;z-index:9;display:flex;gap:2px;padding:3px;border-radius:999px;align-items:center}
+.dz-switch a{display:flex;align-items:center;gap:5px;height:24px;min-width:24px;padding:0 7px;border-radius:999px;text-decoration:none;justify-content:center}
+.dz-switch a b{font-weight:700;font-size:11px}
+.dz-switch a span{display:none;font-size:11px;white-space:nowrap}
+.dz-switch a.on span{display:inline}
+.dz-switch .dz-home span{display:none}
+body.drawer-open .dz-switch{display:none}
+@media (prefers-reduced-motion: reduce){ *{animation-duration:.001s!important;animation-iteration-count:1!important} }
+@media (min-width:900px){
+  .side-grid{gap:6px!important;padding:4px 8px 10px!important}
+  .side-card{max-width:96px!important}
+  .side-card svg.cube{width:96px!important;height:auto!important}
+}
+@media (min-width:900px) and (max-height:640px){
+  .side-card{max-width:88px!important}
+  .side-card svg.cube{width:88px!important}
+}

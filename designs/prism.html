@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ZBLL · Prism (design D)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efeaf6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ZBLL">
+<link rel="apple-touch-icon" href="apple-touch-icon-v5.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192-v5.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="prism.css">
+</head><body tabindex="-1" data-theme="prism">
+<button type="button" id="btnMenu" class="menu-fab" aria-label="Menu"></button>
+<div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+<aside id="sidebar">
+  <div class="drawer-head"><span>Menu</span><button type="button" id="btnCloseDrawer" class="drawer-close" aria-label="Close menu">✕</button></div>
+  <section>
+    <div class="lbl">View</div>
+    <div class="mode-list" id="stageList">
+      <button type="button" data-stage="cube">3D Cube</button>
+      <button type="button" data-stage="sheet">Spring Sheet</button>
+    </div>
+  </section>
+  <section>
+    <div class="lbl">Practice</div>
+    <div class="mode-list" id="modeList">
+      <button type="button" data-mode="sets">COLL sets</button>
+      <button type="button" data-mode="all">All</button>
+    </div>
+  </section>
+  <section>
+    <div class="lbl">Palette</div>
+    <div class="pal-list" id="palList"></div>
+  </section>
+  <section>
+    <div class="lbl">Status <a href="#" class="mini" data-clear="status">all</a></div>
+    <div class="status-filters" id="statusChips"></div>
+  </section>
+<p class="credit">Inspired by The Cube — Bo Sehovac</p>
+</aside>
+<div class="workspace" id="workspace">
+  <div class="primary" id="primary">
+    <button type="button" id="btnHelp" class="help-fab" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+    <header class="topchrome">
+      <div class="picker" id="picker"></div>
+    </header>
+    <div class="alg-band" id="algBand"></div>
+    <div id="stage" class="stage"></div>
+    <div id="flat" class="flat" hidden></div>
+    <div class="alg-main" id="algMain" hidden></div>
+    <div class="stage-tools" id="stageTools" hidden></div>
+    <div class="meta-row" id="stageMeta"></div>
+    <div class="case-rail" id="caseRail"></div>
+  </div>
+  <aside class="side-panel" id="sidePanel"></aside>
+</div>
+<footer id="foot">
+  <span><kbd>Space</kbd> play / pause</span>
+  <span><kbd>←</kbd><kbd>→</kbd> step move</span>
+  <span><kbd>↑</kbd><kbd>↓</kbd> prev / next case</span>
+  <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> status</span>
+  <span><kbd>V</kbd> 2D toggle</span>
+  <span><kbd>?</kbd> help</span>
+</footer>
+<div id="help" class="overlay" hidden><div class="card">
+  <h3>Keyboard shortcuts</h3>
+  <table>
+  <tr><td><kbd>Space</kbd></td><td>Play / pause the algorithm</td></tr>
+  <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Step one move back / forward (3D Cube)</td></tr>
+  <tr><td><kbd>Shift</kbd> + <kbd>←</kbd> / <kbd>→</kbd> or <kbd>↑</kbd> / <kbd>↓</kbd></td><td>Previous / next case</td></tr>
+  <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Mark Encountered / Partial / Mastered (press again to clear)</td></tr>
+  <tr><td><kbd>V</kbd></td><td>Toggle the 2D top-view diagram</td></tr>
+  <tr><td><kbd>?</kbd> / <kbd>Esc</kbd></td><td>Show / hide this help</td></tr>
+  </table>
+  <p class="muted">The cube is oriented for the first move of the algorithm. Setup moves start from a solved cube in that same grip and produce the case shown. Tap an alg block to play to that block; tap it again to rewind it. Drag the 3D cube to orbit; double-tap or use Recenter to reset the angle.</p>
+</div></div>
+<script>window.ZBLL_STATIC=true;window.DZ_THEMES=[{"id": "chronometer", "key": "A", "name": "Chronometer"}, {"id": "flightdeck", "key": "B", "name": "Flight Deck"}, {"id": "urushi", "key": "C", "name": "Urushi & Brass"}, {"id": "prism", "key": "D", "name": "Prism"}];window.DZ_THEME="prism";</script>
+<script src="data.js"></script>
+<script src="three.min.js"></script>
+<script src="cube3d.js"></script>
+<script src="app.js"></script>
+<script src="fx.js"></script>
+</body></html>

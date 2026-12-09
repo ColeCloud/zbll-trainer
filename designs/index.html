@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZBLL Trainer · Design directions</title>
+<meta name="theme-color" content="#0d0d12">
+<link rel="icon" type="image/png" href="icon-192-v5.png">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0d0d12;color:#ece9f2;font:15px/1.5 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:
+  radial-gradient(60% 40% at 15% 0%, rgba(95,225,255,.10), transparent 70%),
+  radial-gradient(50% 40% at 90% 10%, rgba(230,196,106,.10), transparent 70%),
+  radial-gradient(60% 50% at 50% 100%, rgba(166,162,255,.10), transparent 70%), #0d0d12}
+main{max-width:1180px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 18px 40px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}
+h1{font:400 clamp(34px,6vw,56px)/1 "Instrument Serif",serif;margin:0;letter-spacing:-.01em}
+h1 em{color:#bdb6d6}
+.sub{color:#9993ad;max-width:560px;margin:8px 0 0}
+.back{font:500 12px "JetBrains Mono",monospace;color:#ece9f2;text-decoration:none;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.back:hover{background:rgba(255,255,255,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:22px;padding:10px 10px 16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09), 0 20px 50px -24px rgba(0,0,0,.8);
+  transition:transform .35s cubic-bezier(.2,.9,.25,1.2), box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2), 0 30px 60px -24px rgba(0,0,0,.9)}
+.shot{border-radius:14px;overflow:hidden;aspect-ratio:390/700;background:#000}
+.shot img{width:100%;display:block}
+.k{position:absolute;top:18px;left:18px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font:500 13px "JetBrains Mono",monospace;background:rgba(13,13,18,.75);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+h2{font:400 28px/1.1 "Instrument Serif",serif;margin:14px 6px 4px}
+.card p{margin:0 6px;color:#a9a3bd;font-size:13.5px}
+.open{margin:12px 6px 0;font:500 12px "JetBrains Mono",monospace;color:#ece9f2;opacity:.75}
+.card:hover .open{opacity:1}
+.note{margin-top:26px;color:#7f7994;font-size:12.5px}
+</style></head><body><main>
+<header><div><h1>Four <em>directions</em></h1>
+<p class="sub">Each one is the real trainer, fully working, with real cases and algs. Tap into any of them; the small A&nbsp;B&nbsp;C&nbsp;D pill on the cube switches between them. Marks you make here are kept separately and never touch your real ones.</p></div>
+<a class="back" href="../">← Back to the trainer</a></header>
+<section class="grid">
+<a class="card" href="chronometer.html"><span class="k">A</span><div class="shot"><img src="shots/chronometer.jpg" alt="" loading="lazy"></div><h2>Chronometer</h2><p>A machined precision instrument: brushed aluminium, engraved markings, blued-steel keys, a ruby jewel play button and a guilloché watch dial behind the cube.</p><span class="open">Open →</span></a>
+<a class="card" href="flightdeck.html"><span class="k">B</span><div class="shot"><img src="shots/flightdeck.jpg" alt="" loading="lazy"></div><h2>Flight Deck</h2><p>Mission control: smoked-glass panels on a survey grid, lit cyan and amber indicators, a radar sweep and reticle around the cube, live telemetry in the corners.</p><span class="open">Open →</span></a>
+<a class="card" href="urushi.html"><span class="k">C</span><div class="shot"><img src="shots/urushi.jpg" alt="" loading="lazy"></div><h2>Urushi &amp; Brass</h2><p>Japanese lacquer and gold: oxblood-black lacquer with gold wave patterns, brass knurled buttons, a vermilion play button, gold-leaf alg tiles and a brushed gold ensō ring.</p><span class="open">Open →</span></a>
+<a class="card" href="prism.html"><span class="k">D</span><div class="shot"><img src="shots/prism.jpg" alt="" loading="lazy"></div><h2>Prism</h2><p>Optical glass: a slowly drifting pearl light field, frosted glass panes with shifting rainbow edges, a glass lens under the cube and an elegant serif with precise mono algs.</p><span class="open">Open →</span></a>
+</section>
+<p class="note">Mockups only. Your real trainer stays exactly as it is until you pick something. On a computer, Shift+1–4 also switches directions.</p>
+</main></body></html>

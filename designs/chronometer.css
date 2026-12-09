@@ -1,0 +1,293 @@
+/* ============ A · CHRONOMETER — a machined precision instrument ============
+   Brushed & bead-blasted aluminium, engraved markings, blued-steel keys, a ruby jewel,
+   guilloché dial behind the cube, odometer step window. */
+body[data-theme="chronometer"]{
+  --bg:#c9ccd1; --band:#dfe2e6; --ink:#1b1f26; --mute:#59606b; --setup:#3b424c; --line:#a7adb5; --card:#e9ebee;
+  --steel1:#f6f7f9; --steel2:#d5d9de; --steel3:#a9b0b9; --steel4:#7d8590;
+  --blue1:#4f7fd6; --blue2:#1d3f8f; --blue3:#0f2559;
+  --ruby1:#ff6b7e; --ruby2:#c8102e; --ruby3:#5e0414;
+  --s1:#6f7782; --s2:#e8a317; --s3:#1aa860; --empty:#b4bac2;
+  --eng:0 1px 0 rgba(255,255,255,.75), 0 -1px 0 rgba(0,0,0,.18);
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --dial:"Michroma","Barlow Condensed",sans-serif;
+  --cond:"Barlow Condensed","Michroma",sans-serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color:var(--ink);
+}
+html:has(body[data-theme="chronometer"]){
+  background:
+    var(--noise),
+    radial-gradient(120% 70% at 50% 38%, #e9ecef 0%, #cfd3d8 48%, #aeb4bc 100%);
+  background-size:180px 180px, auto;
+  background-blend-mode:soft-light, normal;
+}
+body[data-theme="chronometer"]{
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, rgba(0,0,0,.022) 1px 2px, rgba(255,255,255,0) 2px 3px),
+    var(--noise),
+    radial-gradient(120% 70% at 50% 38%, #eef0f2 0%, #d0d4d9 50%, #aab1b9 100%);
+  background-size:auto, 180px 180px, auto;
+  background-blend-mode:normal, soft-light, normal;
+  font-family:var(--cond);
+}
+body[data-theme="chronometer"] button{font-family:inherit}
+
+/* --- Crown (menu) : knurled, machined, polished cap --- */
+[data-theme="chronometer"] .menu-fab{
+  border:0;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 54%, rgba(0,0,0,.25) 55%, transparent 57%),
+    radial-gradient(circle at 38% 30%, #ffffff 0%, rgba(255,255,255,0) 38%),
+    repeating-conic-gradient(from 0deg, #f3f4f6 0 3deg, #b7bdc5 3deg 6deg),
+    #cfd3d8;
+  box-shadow:
+    0 0 0 1px rgba(40,46,56,.45),
+    0 0 0 3px #e6e8eb,
+    0 0 0 4px rgba(40,46,56,.35),
+    0 6px 14px rgba(20,25,35,.28),
+    0 1px 2px rgba(20,25,35,.35),
+    inset 0 0 0 9px rgba(255,255,255,.0);
+  transition:transform .35s cubic-bezier(.2,.9,.25,1.2), box-shadow .2s;
+}
+[data-theme="chronometer"] .menu-fab::after{
+  content:"";position:absolute;inset:11px;border-radius:50%;
+  background:radial-gradient(circle at 40% 32%, #ffffff, #dfe2e6 40%, #9aa1ab 100%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9), inset 0 -2px 3px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.35);
+}
+[data-theme="chronometer"] .menu-fab:active{transform:rotate(40deg) scale(.96)}
+
+/* --- OCLL selector: a recessed slot with sliding blued-steel keys --- */
+[data-theme="chronometer"] .ocll-row{
+  gap:2px;padding:4px;border-radius:999px;
+  background:linear-gradient(180deg,#a8aeb6,#d9dce0);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.38), inset 0 -1px 0 rgba(255,255,255,.7), 0 1px 0 rgba(255,255,255,.8);
+}
+[data-theme="chronometer"] .ocll-btn{
+  width:30px;height:26px;border-radius:999px;font:400 10px/26px var(--dial);color:#3a414b;text-shadow:var(--eng);
+  transition:background .25s, color .25s, box-shadow .25s, transform .15s;
+}
+[data-theme="chronometer"] .ocll-btn.on{
+  color:#eaf1ff;text-shadow:0 -1px 0 rgba(0,0,0,.5);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0) 45%),
+    linear-gradient(180deg, var(--blue1), var(--blue2) 55%, var(--blue3));
+  box-shadow:0 1px 2px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(6,20,60,.55);
+}
+[data-theme="chronometer"] .ocll-btn:active{transform:translateY(1px)}
+
+/* --- COLL icons: little sub-dial bezels --- */
+[data-theme="chronometer"] .coll-row{gap:6px}
+[data-theme="chronometer"] .coll-icon{
+  border-radius:12px;position:relative;
+  background:linear-gradient(180deg,#e7e9ec,#c3c8ce);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(0,0,0,.12), 0 0 0 1px rgba(60,66,76,.28), 0 2px 4px rgba(20,25,35,.14);
+}
+[data-theme="chronometer"] .coll-icon svg{filter:drop-shadow(0 .5px 0 rgba(0,0,0,.35))}
+[data-theme="chronometer"] .coll-icon.on{
+  transform:translateY(-1px);
+  background:linear-gradient(180deg,#ffffff,#d8dce1);
+  box-shadow:0 0 0 1px rgba(40,46,56,.6), 0 0 0 3px #f2f3f5, 0 0 0 4px var(--blue2), 0 6px 12px rgba(20,25,35,.25);
+}
+[data-theme="chronometer"] .coll-icon.on::after{
+  content:"";position:absolute;left:50%;bottom:-9px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #ffd1d8, var(--ruby2) 55%, var(--ruby3));
+  box-shadow:0 0 4px rgba(200,16,46,.6);
+}
+
+/* --- Engraved plate for the setup line --- */
+[data-theme="chronometer"] .alg-band{
+  position:relative;margin:16px 10px 0;width:auto;border-radius:10px;padding:20px 18px 20px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 1px, rgba(0,0,0,.03) 1px 2px),
+    linear-gradient(180deg,#eef0f2 0%,#d6dadf 50%,#c8cdd3 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.18),
+    0 0 0 1px rgba(60,66,76,.35), 0 0 0 4px rgba(255,255,255,.45), 0 0 0 5px rgba(60,66,76,.22),
+    0 10px 22px -8px rgba(20,25,35,.35);
+}
+[data-theme="chronometer"] .alg-band::before{
+  content:"SETUP  ·  FROM SOLVED";position:absolute;left:50%;top:5px;transform:translateX(-50%);
+  font:400 6.5px/1 var(--dial);letter-spacing:.28em;color:#6a717c;text-shadow:var(--eng);white-space:nowrap;
+}
+[data-theme="chronometer"] .alg-band::after{ /* ruler ticks along the bottom edge + screws */
+  content:"";position:absolute;left:14px;right:14px;bottom:4px;height:7px;
+  background:
+    repeating-linear-gradient(90deg, rgba(40,46,56,.55) 0 1px, transparent 1px 10px) bottom/100% 7px no-repeat,
+    repeating-linear-gradient(90deg, rgba(40,46,56,.4) 0 1px, transparent 1px 2.5px) bottom/100% 3px no-repeat;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+}
+[data-theme="chronometer"] .alg-band .setup-only-line{
+  font:700 17.5px/1.35 var(--mono);color:#262b33;letter-spacing:.03em;text-shadow:0 1px 0 rgba(255,255,255,.85), 0 -.5px 0 rgba(0,0,0,.25);
+}
+[data-theme="chronometer"] .alg-band .setup-line{font-family:var(--mono)}
+[data-theme="chronometer"] .alg-band .screw{display:none}
+
+/* --- Dial behind the cube: guilloché, minute track, numerals --- */
+[data-theme="chronometer"] #dz-back .dz-dial,[data-theme="chronometer"] #dz-back .dz-num{display:block}
+[data-theme="chronometer"] .dz-dial{transition:transform 1s cubic-bezier(.2,.9,.25,1)}
+[data-theme="chronometer"] .dz-r1{ /* guilloché sunburst + rings */
+  inset:7%!important;
+  background:
+    radial-gradient(circle, rgba(255,255,255,.5) 0 34%, transparent 70%),
+    repeating-radial-gradient(circle, rgba(255,255,255,.0) 0 3px, rgba(255,255,255,.55) 3px 3.6px, rgba(0,0,0,.04) 3.6px 4.4px),
+    repeating-conic-gradient(from 0deg, rgba(255,255,255,.35) 0 1.5deg, rgba(0,0,0,.05) 1.5deg 3deg),
+    radial-gradient(circle, #e2e5e9, #c4c9cf 75%);
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.18), inset 0 -2px 3px rgba(255,255,255,.7), 0 0 0 1px rgba(60,66,76,.18);
+  opacity:.85;
+}
+[data-theme="chronometer"] .dz-r2{ /* minute track */
+  background:
+    repeating-conic-gradient(from -.4deg, rgba(30,36,46,.75) 0 .8deg, transparent .8deg 6deg);
+  -webkit-mask:radial-gradient(circle closest-side, transparent 0 94.2%, #000 94.4% 99.4%, transparent 99.6%);
+  mask:radial-gradient(circle closest-side, transparent 0 94.2%, #000 94.4% 99.4%, transparent 99.6%);
+}
+[data-theme="chronometer"] .dz-r3{ /* hour batons */
+  background:repeating-conic-gradient(from -1.2deg, rgba(20,26,36,.85) 0 2.4deg, transparent 2.4deg 30deg);
+  -webkit-mask:radial-gradient(circle closest-side, transparent 0 90%, #000 90.2% 99.4%, transparent 99.6%);
+  mask:radial-gradient(circle closest-side, transparent 0 90%, #000 90.2% 99.4%, transparent 99.6%);
+}
+[data-theme="chronometer"] .dz-r4{ /* progress arc in blued steel = playback position */
+  background:conic-gradient(from 0deg, var(--blue2) 0 calc(var(--prog,0) * 360deg), transparent 0);
+  -webkit-mask:radial-gradient(circle closest-side, transparent 0 85.6%, #000 85.8% 87.4%, transparent 87.6%);
+  mask:radial-gradient(circle closest-side, transparent 0 85.6%, #000 85.8% 87.4%, transparent 87.6%);
+  transition:background .3s;
+}
+[data-theme="chronometer"] .dz-pad{ /* soft contact shadow below cube */
+  inset:auto!important;left:22%!important;right:22%;top:78%;height:9%;border-radius:50%;
+  background:radial-gradient(closest-side, rgba(20,25,35,.28), transparent);filter:blur(2px);
+}
+[data-theme="chronometer"] .dz-num span:not(:nth-child(3n+1)){display:none}
+[data-theme="chronometer"] .dz-num span{transform:rotate(var(--a)) translateY(calc(var(--m) * -.405)) rotate(calc(-1 * var(--a)))!important;font:400 9px/1 var(--dial);color:#4a515c;text-shadow:var(--eng);letter-spacing:.04em}
+body[data-theme="chronometer"].dz-case .dz-dial{animation:chrono-tick .9s cubic-bezier(.2,.9,.25,1.2)}
+@keyframes chrono-tick{0%{transform:translate(-50%,-50%) rotate(-6deg)}100%{transform:translate(-50%,-50%) rotate(0)}}
+
+/* HUD: engraved corner readouts */
+[data-theme="chronometer"] #dz-front .dz-hud{display:flex}
+[data-theme="chronometer"] .dz-hud .dz-k{font:400 6.5px/1 var(--dial);letter-spacing:.24em;color:#6d7480;text-shadow:var(--eng)}
+[data-theme="chronometer"] .dz-hud .dz-v{font:700 11px/1.1 var(--mono);color:#2b313a;letter-spacing:.04em;text-shadow:var(--eng)}
+
+/* --- Main alg: engraved type, the current block sits on a blued-steel inlay --- */
+[data-theme="chronometer"] .alg-main{padding:10px 10px 8px}
+[data-theme="chronometer"] .alg-main .alg-pills{gap:4px 10px}
+[data-theme="chronometer"] .alg-main .blk{
+  font:700 18px/1.2 var(--mono);color:#20252d;padding:4px 7px 5px;border-radius:7px;
+  text-shadow:0 1px 0 rgba(255,255,255,.8);
+  background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.15));
+  box-shadow:inset 0 0 0 1px rgba(60,66,76,.2), 0 1px 0 rgba(255,255,255,.7);
+  transition:background .3s, color .3s, box-shadow .3s, opacity .3s, transform .3s cubic-bezier(.2,.9,.25,1.3);
+}
+[data-theme="chronometer"] .alg-main .blk.applied{opacity:.5;font-weight:600;background:transparent;box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+[data-theme="chronometer"] .alg-main .blk.is-current{
+  opacity:1;color:#f1f5ff;text-shadow:0 -1px 0 rgba(0,0,0,.45);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 50%),
+    linear-gradient(180deg, var(--blue1), var(--blue2) 60%, var(--blue3));
+  box-shadow:0 0 0 1px rgba(6,20,60,.65), 0 3px 8px rgba(15,37,89,.35), inset 0 1px 0 rgba(255,255,255,.35);
+  animation:chrono-click .35s cubic-bezier(.2,.9,.25,1.4);
+}
+@keyframes chrono-click{0%{transform:translateY(2px) scale(.96)}100%{transform:none}}
+
+/* --- Transport: machined pushers, ruby jewel play, odometer window --- */
+[data-theme="chronometer"] .stage-tools{gap:9px;padding:8px 10px 10px}
+[data-theme="chronometer"] .l-btn{
+  width:44px;height:44px;border-radius:50%;position:relative;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 60%, rgba(0,0,0,.08) 62%, transparent 70%),
+    radial-gradient(circle at 35% 25%, #ffffff 0%, rgba(255,255,255,0) 45%),
+    linear-gradient(180deg,#f3f4f6,#c2c7ce);
+  box-shadow:0 0 0 1px rgba(40,46,56,.42), 0 0 0 3px #dfe2e6, 0 0 0 4px rgba(40,46,56,.25), 0 4px 8px rgba(20,25,35,.25), inset 0 -2px 3px rgba(0,0,0,.12);
+  transition:transform .12s, box-shadow .12s;
+}
+[data-theme="chronometer"] .l-btn svg{fill:#2a3039;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8));width:18px;height:18px}
+[data-theme="chronometer"] .l-btn:active{transform:translateY(1px) scale(.97);box-shadow:0 0 0 1px rgba(40,46,56,.5), 0 0 0 3px #d6d9de, 0 0 0 4px rgba(40,46,56,.25), 0 1px 2px rgba(20,25,35,.25), inset 0 2px 4px rgba(0,0,0,.2)}
+[data-theme="chronometer"] .l-btn.play{
+  width:56px;height:56px;border-radius:50%;
+  background:
+    radial-gradient(circle at 36% 28%, rgba(255,255,255,.95) 0 6%, rgba(255,255,255,0) 22%),
+    radial-gradient(circle at 60% 75%, rgba(255,140,160,.55), transparent 45%),
+    conic-gradient(from 210deg, #7a0418, #e01e3c, #ff5d75, #b30c27, #6a0313, #c8102e, #7a0418);
+  box-shadow:
+    0 0 0 2px #8e959f, 0 0 0 3px #f4f5f7, 0 0 0 5px #b7bdc5, 0 0 0 6px rgba(40,46,56,.45),
+    0 8px 16px rgba(94,4,20,.35), inset 0 -3px 6px rgba(40,0,8,.55), inset 0 2px 3px rgba(255,255,255,.35);
+}
+[data-theme="chronometer"] .l-btn.play svg{fill:#fff3f5;filter:drop-shadow(0 1px 1px rgba(60,0,10,.7));width:20px;height:20px}
+body[data-theme="chronometer"].dz-playing .l-btn.play{animation:chrono-jewel 1.6s ease-in-out infinite}
+@keyframes chrono-jewel{50%{box-shadow:0 0 0 2px #8e959f,0 0 0 3px #f4f5f7,0 0 0 5px #b7bdc5,0 0 0 6px rgba(40,46,56,.45),0 0 18px 2px rgba(224,30,60,.45), inset 0 -3px 6px rgba(40,0,8,.55), inset 0 2px 3px rgba(255,255,255,.35)}}
+[data-theme="chronometer"] .l-pos{
+  min-width:66px;white-space:nowrap;padding:6px 7px;border-radius:5px;
+  font:700 12px/1 var(--mono);letter-spacing:.06em;color:#f6f2e8;
+  background:linear-gradient(180deg,#0d1014,#272c34 45%,#0d1014);
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.8), inset 0 -1px 0 rgba(255,255,255,.08), 0 0 0 1px #8b929c, 0 0 0 2px #eef0f2, 0 1px 0 2px rgba(40,46,56,.3);
+}
+[data-theme="chronometer"] .l-tog,[data-theme="chronometer"] .l-rec{
+  height:28px;padding:0 10px;border-radius:6px;font:400 8.5px/28px var(--dial);letter-spacing:.14em;text-transform:uppercase;color:#2f353e;text-shadow:var(--eng);
+  background:linear-gradient(180deg,#f4f5f7,#c8cdd3);
+  box-shadow:0 0 0 1px rgba(40,46,56,.4), 0 2px 4px rgba(20,25,35,.2), inset 0 1px 0 #fff;
+}
+[data-theme="chronometer"] .l-tog.on{color:#eaf1ff;text-shadow:0 -1px 0 rgba(0,0,0,.5);background:linear-gradient(180deg,var(--blue1),var(--blue2) 60%,var(--blue3));box-shadow:0 0 0 1px rgba(6,20,60,.65), inset 0 1px 0 rgba(255,255,255,.35)}
+[data-theme="chronometer"] .l-tog:active,[data-theme="chronometer"] .l-rec:active{transform:translateY(1px);box-shadow:0 0 0 1px rgba(40,46,56,.45), inset 0 2px 3px rgba(0,0,0,.2)}
+
+/* --- Meta row: engraved index + jewel status bars in a recessed slot --- */
+[data-theme="chronometer"] .meta-row{padding:2px 16px 4px}
+[data-theme="chronometer"] .meta-row .meta-idx{font:400 9px/1 var(--dial);letter-spacing:.18em;color:#4e5560;text-shadow:var(--eng)}
+[data-theme="chronometer"] .bars-wrap{padding:4px 5px;height:auto;border-radius:6px;background:linear-gradient(180deg,#b3b9c1,#dde0e4);box-shadow:inset 0 1px 3px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.8)}
+[data-theme="chronometer"] .bar{border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.2)}
+[data-theme="chronometer"] .bars-wrap[data-lv="3"] .bar{box-shadow:0 0 6px rgba(26,168,96,.6), inset 0 1px 0 rgba(255,255,255,.5)}
+[data-theme="chronometer"] .bars-wrap[data-lv="2"] .bar.b1,[data-theme="chronometer"] .bars-wrap[data-lv="2"] .bar.b2{box-shadow:0 0 6px rgba(232,163,23,.6), inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* --- Case rail: framed sub-dials --- */
+[data-theme="chronometer"] .case-rail{gap:12px;padding:12px 14px 16px}
+[data-theme="chronometer"] .tick{
+  padding:6px;border-radius:12px;
+  background:linear-gradient(180deg,#eceef1,#c6cbd1);
+  box-shadow:inset 0 1px 0 #fff, 0 0 0 1px rgba(60,66,76,.3), 0 3px 6px rgba(20,25,35,.16);
+}
+[data-theme="chronometer"] .tick svg.cube{border-radius:3px;box-shadow:0 0 0 1px rgba(30,36,46,.35), inset 0 0 0 1px #000}
+[data-theme="chronometer"] .tick.on{
+  transform:translateY(-3px);
+  background:linear-gradient(180deg,#ffffff,#d9dde2);
+  box-shadow:0 0 0 1px rgba(40,46,56,.6), 0 0 0 3px #f3f4f6, 0 0 0 4.5px var(--blue2), 0 10px 18px rgba(20,25,35,.28);
+}
+
+/* --- Drawer: a brushed instrument panel --- */
+[data-theme="chronometer"] aside#sidebar{
+  background:repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 1px, rgba(0,0,0,.025) 1px 2px), linear-gradient(180deg,#e9ebee,#c9ced4);
+  border-right:1px solid #8d949e;box-shadow:inset -1px 0 0 #fff, 12px 0 30px rgba(20,25,35,.25);
+}
+[data-theme="chronometer"] .drawer-head{font:400 11px var(--dial);letter-spacing:.24em;text-transform:uppercase;text-shadow:var(--eng)}
+[data-theme="chronometer"] .lbl{font:400 8px/1 var(--dial);letter-spacing:.26em;color:#5d6470;text-shadow:var(--eng)}
+[data-theme="chronometer"] .mode-list button,[data-theme="chronometer"] .pal-opt,[data-theme="chronometer"] .chip{
+  font:600 14px var(--cond);letter-spacing:.04em;background:linear-gradient(180deg,#f6f7f8,#d6dade);box-shadow:0 0 0 1px rgba(60,66,76,.3), inset 0 1px 0 #fff}
+[data-theme="chronometer"] .mode-list button.on,[data-theme="chronometer"] .pal-opt.on,[data-theme="chronometer"] .chip.on{
+  color:#eaf1ff;background:linear-gradient(180deg,var(--blue1),var(--blue2) 60%,var(--blue3));border-color:transparent;box-shadow:0 0 0 1px rgba(6,20,60,.65), inset 0 1px 0 rgba(255,255,255,.35)}
+
+/* --- Spring Sheet --- */
+[data-theme="chronometer"] .index .row{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.2));box-shadow:0 0 0 1px rgba(60,66,76,.18), inset 0 1px 0 rgba(255,255,255,.8)}
+[data-theme="chronometer"] .index .row.on{background:linear-gradient(180deg,#fff,#e1e4e8);box-shadow:0 0 0 1px rgba(40,46,56,.5), 0 0 0 3px #f3f4f6, 0 0 0 4px var(--blue2), 0 8px 18px rgba(20,25,35,.2)}
+[data-theme="chronometer"] .index .row .alg{font:700 14px/1.4 var(--mono);text-shadow:0 1px 0 rgba(255,255,255,.8)}
+[data-theme="chronometer"] .sheet-panel{background:repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 1px, rgba(0,0,0,.025) 1px 2px), linear-gradient(180deg,#eef0f2,#cfd3d8);box-shadow:0 -1px 0 #8d949e, 0 -14px 40px rgba(20,25,35,.3)}
+
+/* --- Switcher: engraved bezel pill --- */
+[data-theme="chronometer"] ~ .dz-switch, body[data-theme="chronometer"] .dz-switch{
+  background:linear-gradient(180deg,#a8aeb6,#dcdfe3);box-shadow:inset 0 1px 3px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.8)}
+body[data-theme="chronometer"] .dz-switch a{color:#3a414b;font-family:var(--dial);text-shadow:var(--eng)}
+body[data-theme="chronometer"] .dz-switch a b{font-weight:400;font-size:9px}
+body[data-theme="chronometer"] .dz-switch a span{font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+body[data-theme="chronometer"] .dz-switch a.on{color:#fff;text-shadow:none;background:linear-gradient(180deg,var(--blue1),var(--blue2) 60%,var(--blue3));box-shadow:0 1px 2px rgba(0,0,0,.4)}
+
+/* --- Desktop side panel --- */
+@media (min-width:900px){
+  [data-theme="chronometer"] .side-panel{background:repeating-linear-gradient(90deg, rgba(255,255,255,.1) 0 1px, rgba(0,0,0,.02) 1px 2px), linear-gradient(180deg,#e2e5e8,#c3c8ce);border-left:1px solid #8d949e;box-shadow:inset 1px 0 0 #fff}
+  [data-theme="chronometer"] .side-head{font:400 8px var(--dial);letter-spacing:.24em;text-shadow:var(--eng)}
+  [data-theme="chronometer"] .side-card{padding:0;overflow:hidden;background:linear-gradient(180deg,#eceef1,#c6cbd1);box-shadow:inset 0 1px 0 #fff, 0 0 0 1px rgba(60,66,76,.3)}
+  [data-theme="chronometer"] .side-card.on{background:#fff;box-shadow:0 0 0 1px rgba(40,46,56,.6), 0 0 0 3px #f3f4f6, 0 0 0 4.5px var(--blue2), 0 6px 12px rgba(20,25,35,.25)}
+  [data-theme="chronometer"] .alg-band{margin:8px 14px 0}
+  [data-theme="chronometer"] .alg-main .blk{font-size:clamp(22px, 1.4vw + .7rem, 34px)}
+  [data-theme="chronometer"] .help-fab{border:0;font-family:var(--dial);font-size:11px;background:linear-gradient(180deg,#f4f5f7,#c8cdd3);box-shadow:0 0 0 1px rgba(40,46,56,.4), 0 2px 4px rgba(20,25,35,.2)}
+}
+@media (min-width:900px) and (max-height:640px){
+  [data-theme="chronometer"] .alg-band{padding:14px 18px 14px}
+  [data-theme="chronometer"] .alg-main .blk{font-size:22px;padding:2px 6px 3px}
+  [data-theme="chronometer"] .l-btn{width:36px;height:36px}
+  [data-theme="chronometer"] .l-btn.play{width:44px;height:44px}
+}
